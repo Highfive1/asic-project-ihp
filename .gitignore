@@ -3,3 +3,7 @@ __pycache__/
 IHP-Open-PDK/
 sim_build/
 final/
+
+# Local build outputs and compatibility package copy
+build_check/
+compat/librelane/

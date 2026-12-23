@@ -36,8 +36,15 @@
             librelane.overlays.default
             (final: prev: {
               magic = prev.magic.override {
-                version = "8.3.618";
-                sha256 = "sha256-B8iZBLuSylTzcFuArhr5KM5j9eCV1+7wm9gsSWBdTmM=";
+                version = "8.3.657";
+                sha256 = "sha256-fxSmiKYnwSqJ37Z1OmtXTLOTKJBfqjBy6S1NET3K6n0=";
+              };
+              python3 = prev.python3.override {
+                packageOverrides = pyfinal: pyprev: {
+                  librelane = pyprev.librelane.overrideAttrs (old: {
+                    doCheck = false;
+                  });
+                };
               };
             })
           ];

@@ -33,10 +33,12 @@ meta:
 
 DESIGN_NAME: chip_top
 VERILOG_FILES:
-- dir::../src/chip_top.sv
-- dir::../src/chip_core.sv
+- dir::src/chip_top.sv
+- dir::src/chip_core.sv
 
 VERILOG_DEFINES: [FUNCTIONAL]
+EXTRA_VERILOG_MODELS:
+  - dir::compat/models/sg13cmos5l_io.v
 
 # Enable plugin for better SystemVerilog support
 # USE_SLANG: True
@@ -102,9 +104,9 @@ PAD_WEST: [
 ]
 
 # SDC files
-PNR_SDC_FILE: dir::chip_top.sdc
-SIGNOFF_SDC_FILE: dir::chip_top.sdc
-FALLBACK_SDC: dir::chip_top.sdc
+PNR_SDC_FILE: dir::librelane/chip_top.sdc
+SIGNOFF_SDC_FILE: dir::librelane/chip_top.sdc
+FALLBACK_SDC: dir::librelane/chip_top.sdc
 
 # Power / ground nets
 VDD_NETS:
@@ -137,10 +139,10 @@ PAD_BONDPAD_NAME: bondpad_70x70_5L
 
 # Bondpad is not yet included in the PDK
 EXTRA_GDS:
-- dir::../ip/bondpad_70x70/gds/bondpad_70x70_5L.gds
+- dir::ip/bondpad_70x70/gds/bondpad_70x70_5L.gds
 
 EXTRA_LEFS:
-- dir::../ip/bondpad_70x70/lef/bondpad_70x70_5L.lef
+- dir::ip/bondpad_70x70/lef/bondpad_70x70_5L.lef
 
 IGNORE_DISCONNECTED_MODULES:
 - bondpad_70x70_5L
